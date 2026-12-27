@@ -1,0 +1,25 @@
+package utils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+/** Настройки из config.properties; любую можно переопределить через -Dключ=значение. */
+public final class Config {
+    private static final Properties PROPS = new Properties();
+
+    static {
+        try (InputStream in = Config.class.getResourceAsStream("/config.properties")) {
+            PROPS.load(in);
+        } catch (IOException e) {
+            throw new IllegalStateException("Не удалось прочитать config.properties", e);
+        }
+    }
+
+    private Config() {
+    }
+
+    public static String get(String key) {
+        return System.getProperty(key, PROPS.getProperty(key));
+    }
+}
